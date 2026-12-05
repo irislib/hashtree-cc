@@ -58,7 +58,7 @@
       "@hashtree/dexie": "https://github.com/mmalmi/hashtree/releases/download/hashtree-ts-runtime-v0.5.66/hashtree-dexie-0.1.16.tgz",
       "@hashtree/mesh": "https://github.com/mmalmi/hashtree/releases/download/hashtree-ts-runtime-v0.5.66/hashtree-mesh-0.3.4.tgz",
       "@hashtree/nostr": "https://github.com/mmalmi/hashtree/releases/download/hashtree-ts-runtime-v0.5.66/hashtree-nostr-0.2.14.tgz",
-      "@hashtree/fips-transport": "https://github.com/mmalmi/hashtree/releases/download/hashtree-ts-runtime-v0.5.68/hashtree-fips-transport-0.5.9.tgz",
+      "@hashtree/fips-transport": "https://github.com/mmalmi/hashtree/releases/download/hashtree-ts-runtime-v0.5.69/hashtree-fips-transport-0.5.10.tgz",
       "@hashtree/nostr-pubsub": "https://github.com/mmalmi/hashtree/releases/download/hashtree-ts-runtime-v0.5.66/hashtree-nostr-pubsub-0.1.20.tgz",
       "@hashtree/worker": "https://github.com/mmalmi/hashtree/releases/download/hashtree-ts-runtime-v0.5.67/hashtree-worker-0.4.38.tgz",
       "@fips/transport-ethernet": "https://github.com/mmalmi/fips-ts/releases/download/runtime-v0.0.69/fips-transport-ethernet-0.0.46.tgz",
