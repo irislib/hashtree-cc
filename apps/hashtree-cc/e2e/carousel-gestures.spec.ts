@@ -5,7 +5,7 @@ test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 }
 
 const carousel = (page: Page) => page.getByRole('region', { name: 'Use case carousel' });
 const viewport = (page: Page) => carousel(page).getByRole('group', { name: 'Use case slides' });
-const titles = ['Iris Files', 'Iris Audio', 'Iris Docs', 'Iris Video', 'Iris Chat', 'Decentralized Git'];
+const titles = ['Iris Drive', 'Iris Audio', 'Iris Docs', 'Iris Video', 'Iris Chat', 'Decentralized Git'];
 const selected = (page: Page, number: number) =>
   expect(carousel(page).getByText(titles[number - 1], { exact: true })).toBeVisible();
 

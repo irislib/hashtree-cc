@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures';
 
-const FIRST_SLIDE = 'Git repos, file manager, pull requests, issues — all decentralized.';
+const FIRST_SLIDE = 'Private file manager, folders, and sharing — all decentralized.';
 const SECOND_SLIDE = 'Music player.';
 const THIRD_SLIDE = 'Collaborative documents with comments and real-time editing.';
 
@@ -12,12 +12,13 @@ test.describe('Use case carousel', () => {
   });
 
   test('shows first slide by default', async ({ page }) => {
-    await expect(page.getByAltText('Iris Files')).toBeVisible();
+    await expect(page.getByAltText('Iris Drive')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Iris Drive' })).toHaveAttribute('href', 'https://drive.iris.to');
     await expect(page.getByText(FIRST_SLIDE, { exact: true })).toBeVisible();
   });
 
   test('slide image is not a hyperlink target', async ({ page }) => {
-    await expect(page.locator('a:has(img[alt="Iris Files"])')).toHaveCount(0);
+    await expect(page.locator('a:has(img[alt="Iris Drive"])')).toHaveCount(0);
   });
 
   test('next button advances slide', async ({ page }) => {

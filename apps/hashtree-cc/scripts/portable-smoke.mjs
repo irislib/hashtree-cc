@@ -169,10 +169,10 @@ try {
     throw new Error('Portable build did not load the hashtree.cc case-study image');
   }
 
-  const filesSlideLoaded = await page
-    .locator('img[alt="Iris Files"]').first()
+  const driveSlideLoaded = await page
+    .locator('img[alt="Iris Drive"]').first()
     .evaluate((image) => image instanceof HTMLImageElement && image.naturalWidth > 0);
-  if (!filesSlideLoaded) {
+  if (!driveSlideLoaded) {
     throw new Error('Portable build did not load the carousel screenshot assets');
   }
 

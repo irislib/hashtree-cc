@@ -5,10 +5,10 @@
 
   const slides = [
     {
-      src: `${baseUrl}screenshot-iris-files.webp`,
-      title: 'Iris Files',
-      desc: 'Git repos, file manager, pull requests, issues — all decentralized.',
-      href: 'https://files.iris.to',
+      src: `${baseUrl}screenshot-iris-drive.webp`,
+      title: 'Iris Drive',
+      desc: 'Private file manager, folders, and sharing — all decentralized.',
+      href: 'https://drive.iris.to',
     },
     {
       src: `${baseUrl}screenshot-iris-audio.webp`,

@@ -38,6 +38,10 @@ test('portable hashtree.cc build includes the Iris: The Freedom Toolkit footer l
   assert(bundle.includes('Iris: The Freedom Toolkit'), 'expected built bundle to include Iris: The Freedom Toolkit label');
   assert(bundle.includes('https://iris.to'), 'expected built bundle to include https://iris.to fallback');
   assert(bundle.includes('.iris.localhost'), 'expected built bundle to resolve native htree iris-apps origin');
+  assert(bundle.includes('Iris Drive'), 'expected built bundle to reference Iris Drive');
+  assert(bundle.includes('https://drive.iris.to'), 'expected built bundle to link to https://drive.iris.to');
+  assert(!bundle.includes('Iris Files'), 'expected built bundle to omit retired Iris Files name');
+  assert(!bundle.includes('https://files.iris.to'), 'expected built bundle to omit retired files.iris.to URL');
 });
 
 test('iris toolkit link resolves web and Hashtree origins', async () => {
