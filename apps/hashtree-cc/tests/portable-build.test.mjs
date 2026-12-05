@@ -28,3 +28,56 @@ test('portable hashtree.cc build ships the canonical install command', () => {
   assert(bundle.includes(installCommand), 'expected built bundle to contain the install.sh bootstrap command');
   assert(!bundle.includes(legacyGithubInstallPattern), 'expected built bundle to avoid the legacy GitHub release download command');
 });
+
+test('portable hashtree.cc build includes the Iris: The Freedom Toolkit footer link', () => {
+  const bundle = readdirSync(distAssetsPath)
+    .filter((entry) => entry.endsWith('.js'))
+    .map((entry) => readFileSync(resolve(distAssetsPath, entry), 'utf8'))
+    .join('\n');
+
+  assert(bundle.includes('Iris: The Freedom Toolkit'), 'expected built bundle to include Iris: The Freedom Toolkit label');
+  assert(bundle.includes('https://iris.to'), 'expected built bundle to include https://iris.to fallback');
+  assert(bundle.includes('.iris.localhost'), 'expected built bundle to resolve native htree iris-apps origin');
+});
+
+test('iris toolkit link resolves web and Hashtree origins', async () => {
+  const {
+    IRIS_APPS_HTREE_URL,
+    IRIS_APPS_OWNER_NPUB,
+    IRIS_TOOLKIT_WEB_URL,
+    resolveIrisToolkitLink,
+  } = await import('../src/lib/irisToolkitLink.ts');
+
+  assert.deepEqual(
+    resolveIrisToolkitLink(
+      { protocol: 'https:', hostname: 'hashtree.cc', port: '' },
+      { openWebInNewTab: true },
+    ),
+    { href: IRIS_TOOLKIT_WEB_URL, target: '_blank', rel: 'noopener' },
+  );
+  assert.deepEqual(
+    resolveIrisToolkitLink(
+      {
+        protocol: 'http:',
+        hostname: `hashtree-cc-site.${IRIS_APPS_OWNER_NPUB}.iris.localhost`,
+        port: '17321',
+      },
+      { openWebInNewTab: true },
+    ),
+    { href: `http://sites.${IRIS_APPS_OWNER_NPUB}.iris.localhost:17321/` },
+  );
+  assert.deepEqual(
+    resolveIrisToolkitLink(
+      { protocol: 'htree:', hostname: IRIS_APPS_OWNER_NPUB },
+      { openWebInNewTab: true },
+    ),
+    { href: IRIS_APPS_HTREE_URL },
+  );
+  assert.deepEqual(
+    resolveIrisToolkitLink(
+      { protocol: 'https:', hostname: 'abc123.hashtree.cc', port: '' },
+      { isFramed: true, openWebInNewTab: true },
+    ),
+    { href: IRIS_TOOLKIT_WEB_URL, target: '_top' },
+  );
+});
