@@ -7,7 +7,7 @@ const workspace = await readFile(new URL('pnpm-workspace.yaml', root), 'utf8');
 
 const cohort = JSON.parse(await readFile(new URL('scripts/runtime-pins.json', root), 'utf8'));
 const rootManifest = JSON.parse(await readFile(new URL('package.json', root), 'utf8'));
-const releases = { ...cohort.packages, '@iris/release-tools': {"url": "https://github.com/mmalmi/iris-kit/releases/download/runtime-v0.2.12/iris-release-tools-0.1.2.tgz", "integrity": "sha512-ZytyQLbDUYz/IcQ2rvUZZeFvT7FqwhRB3brZtuMwH7ILP/Jvui+ldDnKR8dNxxmIr02+PPyuv+VWKlRyaXCMbg=="} };
+const releases = { ...cohort.packages, '@iris/release-tools': {"url": "https://github.com/mmalmi/iris-kit/releases/download/runtime-v0.2.29/iris-release-tools-0.2.1.tgz", "integrity": "sha512-Zjiioz4noJzdfMrv6KCZ/htXIxugX+NPYT1Hl3BxdvGtudaJ2HWt7zrJz604NhaYdaoAoRkdh638jCgN6nxWnw=="} };
 const unused = new Set(['@hashtree/git', '@hashtree/merge', '@fips/transport-memory', '@fips/transport-ethernet']);
 
 for (const name of [

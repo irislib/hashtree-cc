@@ -27,7 +27,7 @@
       "esbuild"
     ],
     "overrides": {
-      "nostr-pubsub": "https://github.com/mmalmi/nostr-pubsub/releases/download/nostr-pubsub-ts-v0.5.47/nostr-pubsub-0.5.47.tgz",
+      "nostr-pubsub": "https://github.com/mmalmi/nostr-pubsub/releases/download/nostr-pubsub-ts-v0.5.49/nostr-pubsub-0.5.49.tgz",
       "@babel/core": "7.29.6",
       "@babel/plugin-transform-modules-systemjs": "7.29.4",
       "@rollup/plugin-terser>serialize-javascript": "7.0.5",
@@ -57,10 +57,10 @@
       "@hashtree/collection": "https://github.com/mmalmi/hashtree/releases/download/hashtree-ts-runtime-v0.5.66/hashtree-collection-0.2.15.tgz",
       "@hashtree/dexie": "https://github.com/mmalmi/hashtree/releases/download/hashtree-ts-runtime-v0.5.72/hashtree-dexie-0.1.18.tgz",
       "@hashtree/mesh": "https://github.com/mmalmi/hashtree/releases/download/hashtree-ts-runtime-v0.5.71/hashtree-mesh-0.3.5.tgz",
-      "@hashtree/nostr": "https://github.com/mmalmi/hashtree/releases/download/hashtree-ts-runtime-v0.5.71/hashtree-nostr-0.2.15.tgz",
+      "@hashtree/nostr": "https://github.com/mmalmi/hashtree/releases/download/hashtree-ts-runtime-v0.5.74/hashtree-nostr-0.2.16.tgz",
       "@hashtree/fips-transport": "https://github.com/mmalmi/hashtree/releases/download/hashtree-ts-runtime-v0.5.69/hashtree-fips-transport-0.5.10.tgz",
       "@hashtree/nostr-pubsub": "https://github.com/mmalmi/hashtree/releases/download/hashtree-ts-runtime-v0.5.71/hashtree-nostr-pubsub-0.1.21.tgz",
-      "@hashtree/worker": "https://github.com/mmalmi/hashtree/releases/download/hashtree-ts-runtime-v0.5.72/hashtree-worker-0.4.41.tgz",
+      "@hashtree/worker": "https://github.com/mmalmi/hashtree/releases/download/hashtree-ts-runtime-v0.5.74/hashtree-worker-0.4.43.tgz",
       "@fips/transport-ethernet": "https://github.com/mmalmi/fips-ts/releases/download/runtime-v0.0.70/fips-transport-ethernet-0.0.47.tgz",
       "@fips/transport-memory": "https://github.com/mmalmi/fips-ts/releases/download/runtime-v0.0.70/fips-transport-memory-0.0.25.tgz",
       "nostr-social-graph": "https://github.com/mmalmi/nostr-social-graph/releases/download/v4.2.9/nostr-social-graph-4.2.9.tgz",
