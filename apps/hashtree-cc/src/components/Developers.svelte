@@ -57,6 +57,8 @@
   });
 </script>
 
+<svelte:window onhashchange={scrollToSection} />
+
 {#snippet command(value: string)}
   <div class="flex items-start gap-2 rounded-lg bg-surface-1 leading-normal">
     <code class="min-w-0 flex-1 p-3 pr-0 text-sm text-text-1 break-all">{value}</code>

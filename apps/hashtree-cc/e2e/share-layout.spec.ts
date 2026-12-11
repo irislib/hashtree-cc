@@ -43,3 +43,14 @@ test('developer instructions stay readable on wide screens and commands wrap on 
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await clone.textContent());
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
+
+test('the Iris Apps link opens the screenshot within an existing developer page', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#/dev/git-without-github');
+  await expect(page.locator('#git-without-github')).toBeInViewport();
+
+  await page.goto('/#/dev/iris-apps');
+  await expect(page.getByRole('img', { name: 'Iris Apps launcher' })).toBeInViewport();
+  await page.reload();
+  await expect(page.locator('#iris-apps')).toBeInViewport();
+});
