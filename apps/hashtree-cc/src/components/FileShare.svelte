@@ -1,5 +1,6 @@
 <script lang="ts">
   import { uploadBuffer, uploadFileStream } from '../lib/blossomStore';
+  import folder from './upload-folder.svg';
   import UploadHistory from './UploadHistory.svelte';
 
   let dragOver = $state(false);
@@ -43,9 +44,10 @@
   }
 </script>
 
-<section class="pb-12">
+<section class="pb-8">
   <label
-    class="block border-2 border-dashed rounded-xl p-12 text-center cursor-pointer transition-colors duration-300 {dragOver ? 'border-accent bg-accent/5' : 'border-surface-3 hover:bg-surface-2'}"
+    class="drop-zone"
+    class:dragging={dragOver}
     ondrop={handleDrop}
     ondragover={handleDragOver}
     ondragleave={handleDragLeave}
@@ -53,32 +55,145 @@
   >
     <input
       type="file"
-      multiple
-      class="hidden"
+      class="sr-only"
       data-testid="file-input"
-      onchange={(e) => handleFiles((e.target as HTMLInputElement).files)}
+      onchange={(e) => handleFiles(e.currentTarget.files)}
     />
-    <div class="i-lucide-upload text-4xl text-text-3 mx-auto mb-4"></div>
-    <p class="text-text-1 text-lg font-medium mb-1">Drop files or browse</p>
+    <img src={folder} width="176" height="112" alt="" draggable="false" />
+    <span class="text-lg font-semibold">Drop a file or <span class="text-accent">browse</span></span>
   </label>
 
-  <div class="mt-6 relative">
+  <div class="divider text-text-3 text-sm">or</div>
+
+  <div class="editor">
     <textarea
-      class="w-full bg-surface-1 text-text-1 rounded-xl p-4 pb-12 min-h-[120px] resize-y border border-surface-3 focus:border-accent focus:outline-none font-mono text-sm"
-      placeholder="Paste or write text here..."
+      class="block w-full text-text-1"
+      aria-label="Text to share"
+      placeholder="Paste or type text here…"
       bind:value={textValue}
       onkeydown={handleTextKeydown}
       data-testid="text-input"
     ></textarea>
-    <button
-      class="btn-primary absolute right-3 bottom-3 text-sm"
-      onclick={saveText}
-      disabled={!textValue.trim()}
-      data-testid="text-save"
-    >
-      Save
-    </button>
+    <div class="flex justify-end p-3">
+      <button
+        class="btn-primary flex items-center gap-2 min-h-11"
+        aria-keyshortcuts="Control+Enter Meta+Enter"
+        onclick={saveText}
+        disabled={!textValue.trim()}
+        data-testid="text-save"
+      >
+        <span class="i-lucide-link" aria-hidden="true"></span>
+        Create link
+      </button>
+    </div>
   </div>
 
   <UploadHistory />
 </section>
+
+<style>
+  .drop-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: clamp(13rem, 27vh, 16rem);
+    border-radius: 1.125rem;
+    border: 2px dashed rgb(var(--accent) / 0.45);
+    background-color: rgb(var(--accent) / 0.04);
+    background-image: radial-gradient(rgb(var(--accent) / 0.12) 0.8px, transparent 1px);
+    background-size: 16px 16px;
+    background-position: center;
+    cursor: pointer;
+    transition: background-color 150ms, border-color 150ms;
+  }
+
+  .drop-zone > :is(img, span) {
+    pointer-events: none;
+  }
+
+  .drop-zone img {
+    filter: drop-shadow(0 6px 6px rgb(75 30 180 / 0.16));
+  }
+
+  .drop-zone:hover, .dragging, .drop-zone:focus-within {
+    border-color: rgb(var(--accent));
+    background-color: rgb(var(--accent) / 0.09);
+  }
+
+  .drop-zone:focus-within, .editor:has(textarea:focus) {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.375rem 0;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .editor {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 10rem;
+    background: var(--sheet);
+    border: 1px solid rgb(var(--surface-3));
+    border-radius: 1rem;
+    box-shadow: 0 2px 6px rgb(22 16 66 / 0.04);
+  }
+
+  @media (pointer: fine) {
+    .editor { resize: vertical; }
+  }
+
+  textarea {
+    resize: none;
+    flex: 1 1 auto;
+    padding: 1rem 1.125rem 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    line-height: 1.5;
+  }
+
+  .editor button:disabled {
+    background: rgb(var(--accent) / 0.14);
+    color: rgb(var(--accent));
+    opacity: 1;
+  }
+
+  textarea::placeholder {
+    color: rgb(var(--text-3));
+  }
+
+  @media (max-width: 40rem), (max-height: 44rem) {
+    .drop-zone {
+      min-height: clamp(9rem, 24vh, 12.5rem);
+      gap: 0.25rem;
+    }
+
+    .drop-zone img {
+      width: auto;
+      height: clamp(4.5rem, 12vh, 6rem);
+    }
+
+    .divider {
+      margin: 0.875rem 0;
+    }
+
+    .editor {
+      min-height: 8.5rem;
+    }
+  }
+</style>

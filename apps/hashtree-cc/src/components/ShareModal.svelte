@@ -27,27 +27,18 @@
     generateQrCode(url).then((u) => (qrDataUrl = u));
   });
 
-  $effect(() => {
-    if (!show) return;
+  function showDialog(dialog: HTMLDialogElement) {
     const root = document.documentElement;
     const previous = root.style.overflow;
+    dialog.showModal();
     root.style.overflow = 'hidden';
-    return () => { root.style.overflow = previous; };
-  });
-
-  $effect(() => {
-    if (!show) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        (document.activeElement as HTMLElement)?.blur();
-        close();
-      }
+    return {
+      destroy() {
+        dialog.close();
+        root.style.overflow = previous;
+      },
     };
-
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  });
+  }
 
   async function handleNativeShare() {
     if (navigator.share && url) {
@@ -63,54 +54,63 @@
 
   async function generateQrCode(text: string): Promise<string> {
     return QRCode.toDataURL(text, {
-      width: 200,
-      margin: 2,
+      width: 512,
+      margin: 4,
       color: { dark: '#000000', light: '#ffffff' },
     });
   }
 </script>
 
 {#if show && url}
-  <!-- svelte-ignore a11y_click_events_have_key_events -->
-  <!-- svelte-ignore a11y_no_static_element_interactions -->
-  <div
-    class="fixed inset-0 bg-black/70 flex-center z-1000 overflow-auto overscroll-contain"
+  <dialog
+    use:showDialog
+    aria-labelledby="share-title"
+    class="fixed inset-0 w-full h-full max-w-none max-h-none border-none bg-transparent text-text-1 p-4 flex-center overscroll-contain"
+    oncancel={close}
     onclick={(e) => {
       if (e.target === e.currentTarget) close();
     }}
     data-testid="share-modal-backdrop"
   >
     <div
-      class="bg-surface-1 sm:rounded-lg overflow-auto w-screen sm:w-96 sm:border border-surface-3 max-h-full my-auto"
+      class="bg-surface-1 rounded-2xl overflow-auto w-full max-w-sm max-h-full p-4"
       data-testid="share-modal"
     >
-      <div class="cursor-pointer" onclick={close}>
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-lg font-semibold" id="share-title">Share link</h2>
+        <button class="flex-center w-11 h-11 -mr-2 text-text-2 hover:text-text-1" aria-label="Close" onclick={close}>
+          <span class="i-lucide-x"></span>
+        </button>
+      </div>
+      <button class="block mx-auto w-full max-w-64 aspect-square" onclick={close} aria-label="Close QR code">
         {#if qrDataUrl}
           <img
             src={qrDataUrl}
             alt="QR Code"
-            class="w-full max-h-screen object-contain bg-white"
+            class="block w-full rounded-lg"
             data-testid="share-qr-code"
           />
         {:else}
-          <div class="w-full aspect-square max-h-screen bg-surface-2 flex-center">
-            <span class="i-lucide-loader-2 animate-spin text-2xl text-text-3"></span>
-          </div>
+          <span class="i-lucide-loader-2 animate-spin text-2xl text-text-3"></span>
         {/if}
-      </div>
+      </button>
 
-      <div class="bg-surface-2 p-3 m-4 mb-2 rounded">
-        <CopyText text={url} truncate={80} class="text-sm" testId="share-copy-url" />
+      <div class="bg-surface-2 p-3 mt-4 rounded-lg">
+        <CopyText text={url} truncate={60} class="text-sm" testId="share-copy-url" />
       </div>
 
       {#if typeof navigator !== 'undefined' && 'share' in navigator}
-        <div class="px-4 pb-4 pt-2">
-          <button onclick={handleNativeShare} class="btn-ghost w-full flex items-center justify-center gap-2">
-            <span class="i-lucide-share"></span>
-            Share via...
-          </button>
-        </div>
+        <button onclick={handleNativeShare} class="btn-primary mt-3 w-full min-h-11 flex-center gap-2">
+          <span class="i-lucide-share"></span>
+          Share via…
+        </button>
       {/if}
     </div>
-  </div>
+  </dialog>
 {/if}
+
+<style>
+  dialog::backdrop {
+    background: rgb(10 8 24 / 0.65);
+  }
+</style>

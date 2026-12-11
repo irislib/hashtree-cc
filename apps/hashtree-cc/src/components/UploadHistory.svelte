@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { uploadHistoryStore, type UploadEntry } from '../lib/uploadHistory';
+  import { uploadHistoryStore } from '../lib/uploadHistory';
 
   const entries = $derived(uploadHistoryStore);
 
@@ -26,22 +26,22 @@
 
 {#if $entries.length > 0}
   <section class="mt-6" data-testid="upload-history">
-    <div class="flex items-center justify-between mb-3">
-      <h3 class="text-text-1 text-sm font-medium">Recent uploads</h3>
+    <div class="flex items-center justify-between mb-1">
+      <h2 class="text-sm font-semibold">Recent uploads</h2>
       <button
-        class="text-text-3 text-xs hover:text-text-1 transition-colors"
+        class="text-text-2 text-sm h-11 hover:text-text-1 transition-colors"
         onclick={() => uploadHistoryStore.clear()}
         data-testid="upload-history-clear"
       >
         Clear all
       </button>
     </div>
-    <div class="bg-surface-1 rounded-xl border border-surface-3 divide-y divide-surface-3">
+    <div class="rounded-xl bg-surface-1 divide-y divide-solid divide-surface-2">
       {#each $entries as entry (entry.nhash)}
-        <div class="flex items-center gap-3 px-4 py-2.5 group" data-testid="upload-history-entry">
+        <div class="flex items-center gap-2 sm:gap-3 pl-4 pr-1 py-1" data-testid="upload-history-entry">
           <a
             href="/#/{entry.nhash}/{encodeURIComponent(entry.fileName)}"
-            class="text-accent text-sm truncate min-w-0 flex-1 hover:underline"
+            class="text-accent text-sm truncate py-3 min-w-0 flex-1 no-underline hover:underline"
             data-testid="upload-history-link"
           >
             {entry.fileName}
@@ -49,12 +49,12 @@
           <span class="text-text-3 text-xs shrink-0">{formatSize(entry.size)}</span>
           <span class="text-text-3 text-xs shrink-0">{relativeTime(entry.uploadedAt)}</span>
           <button
-            class="text-text-3 hover:text-text-1 transition-colors shrink-0 opacity-0 group-hover:opacity-100"
+            class="flex-center w-11 h-11 text-text-3 hover:text-text-1 transition-colors shrink-0"
             onclick={() => uploadHistoryStore.remove(entry.nhash)}
-            aria-label="Remove"
+            aria-label={`Remove ${entry.fileName} from history`}
             data-testid="upload-history-remove"
           >
-            <span class="i-lucide-x text-xs"></span>
+            <span class="i-lucide-x text-sm"></span>
           </button>
         </div>
       {/each}

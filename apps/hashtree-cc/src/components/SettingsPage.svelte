@@ -262,7 +262,7 @@
         type="text"
         bind:value={newRelayUrl}
         placeholder="wss://relay.example.com"
-        class="flex-1 bg-surface-0 text-text-1 border border-surface-3 rounded-lg px-3 py-2 text-sm"
+        class="min-w-0 flex-1 bg-surface-0 text-text-1 border border-surface-3 rounded-lg px-3 py-2 text-sm"
         onkeydown={(e) => e.key === 'Enter' && addRelay()}
         data-testid="settings-new-relay"
       />
@@ -318,8 +318,8 @@
     <div class="space-y-2">
       {#each configuredBlossomServers as server (server.url)}
         {@const usage = p2p.blossomBandwidth.servers.find(entry => entry.url === server.url)}
-        <div class="bg-surface-0 border border-surface-3 rounded-lg p-3 flex items-center gap-3" data-testid="settings-server-item">
-          <div class="min-w-0 flex-1">
+        <div class="bg-surface-0 border border-surface-3 rounded-lg p-3 flex flex-wrap items-center gap-3" data-testid="settings-server-item">
+          <div class="min-w-0 w-full sm:flex-1">
             <div class="text-text-1 text-sm truncate" title={server.url}>{serverLabel(server.url)}</div>
             <div class="text-text-3 text-xs">
               ↑ {formatBytes(usage?.bytesSent ?? 0)} · ↓ {formatBytes(usage?.bytesReceived ?? 0)}
@@ -344,7 +344,7 @@
             write
           </label>
           <button
-            class="btn-ghost text-xs px-2 py-1 text-danger"
+            class="btn-ghost ml-auto text-xs px-2 py-1 text-danger"
             onclick={() => settingsStore.removeBlossomServer(server.url)}
             title="Remove server"
           >
@@ -359,7 +359,7 @@
         type="text"
         bind:value={newServerUrl}
         placeholder="https://blossom.example.com"
-        class="flex-1 bg-surface-0 text-text-1 border border-surface-3 rounded-lg px-3 py-2 text-sm"
+        class="min-w-0 flex-1 bg-surface-0 text-text-1 border border-surface-3 rounded-lg px-3 py-2 text-sm"
         onkeydown={(e) => e.key === 'Enter' && addServer()}
         data-testid="settings-new-server"
       />
@@ -383,7 +383,7 @@
         <div class="text-text-1 font-medium">{formatBytes(storageStats.bytes)}</div>
       </div>
     </div>
-    <label class="flex items-center gap-3 text-sm">
+    <label class="flex flex-wrap items-center gap-3 text-sm">
       <span class="text-text-2 whitespace-nowrap">Limit (MB)</span>
       <input
         type="number"
@@ -392,7 +392,7 @@
         step="100"
         value={Math.round(settings.storage.maxBytes / MB)}
         onchange={(e) => settingsStore.setStorageLimitMb(parseInt(e.currentTarget.value, 10) || 1024)}
-        class="bg-surface-0 text-text-1 border border-surface-3 rounded-lg px-3 py-2 w-42"
+        class="bg-surface-0 text-text-1 border border-surface-3 rounded-lg px-3 py-2 w-32 sm:w-42"
         data-testid="settings-storage-limit-mb"
       />
       <span class="text-text-3 text-xs">Current: {formatBytes(settings.storage.maxBytes)}</span>

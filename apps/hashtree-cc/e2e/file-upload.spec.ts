@@ -8,7 +8,7 @@ const SAVE_WITH_ENTER = process.platform === 'darwin' ? 'Meta+Enter' : 'Control+
 test('page loads with Share Privately tab active', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByTestId('drop-zone')).toBeVisible();
-  await expect(page.getByText('Drop files or browse')).toBeVisible();
+  await expect(page.getByTestId('file-input')).toHaveAccessibleName('Drop a file or browse');
 });
 
 test('can switch tabs', async ({ page }) => {
@@ -310,6 +310,7 @@ test('fails closed when secure local streaming is unavailable', async ({ browser
 });
 
 test('viewer share modal can copy link', async ({ page, context }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
   const fileContent = 'copy test file';
   const expectedHash = createHash('sha256').update(fileContent).digest('hex');
 
@@ -325,8 +326,14 @@ test('viewer share modal can copy link', async ({ page, context }) => {
 
   await expect(page.getByTestId('file-viewer')).toBeVisible({ timeout: 10000 });
 
+  await expect(page.getByTestId('viewer-text')).toBeVisible();
+  const heading = page.getByRole('heading', { name: 'copy-test.txt' });
+  await expect(heading).toBeVisible();
+  expect(await heading.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   await page.getByRole('button', { name: 'Share' }).click();
   await expect(page.getByTestId('share-modal')).toBeVisible();
+  await expect(page.getByTestId('share-qr-code')).toBeInViewport({ ratio: 1 });
+  await expect(page.getByTestId('share-copy-url')).toBeInViewport({ ratio: 1 });
   await page.getByTestId('share-copy-url').click();
   const clipboardText = await page.evaluate(() => navigator.clipboard.readText());
   expect(clipboardText).toContain('nhash1');

@@ -57,11 +57,11 @@
   });
 </script>
 
-<section class="py-12">
+<section class="py-8 sm:py-12">
   <!-- Content-Addressed Storage -->
   <div class="text-center mb-8">
     <SectionHeading id="content-addressed-storage">Content-Addressed Storage</SectionHeading>
-    <p class="text-lg text-text-2 max-w-xl mx-auto mb-6">
+    <p class="text-base sm:text-lg text-text-2 max-w-xl mx-auto mb-6">
       A simple merkle tree for git repos, file sharing, and anything else.
       Sync peer-to-peer between browsers and devices, or via servers.
     </p>
@@ -85,7 +85,7 @@
     </div>
   </div>
 
-  <div class="grid md:grid-cols-3 gap-4 mb-8">
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
     <div class="bg-surface-1 rounded-xl p-5">
       <div class="i-lucide-hard-drive text-2xl text-[#60a5fa] mb-3"></div>
       <h3 class="text-text-1 font-semibold mb-2">Content-Addressed</h3>
@@ -195,7 +195,7 @@
         <div class="flex flex-wrap gap-3">
           <a
             href={irisAppsUrl}
-            class="btn bg-accent text-white hover:bg-accent/80 inline-flex items-center gap-2 no-underline"
+            class="btn-primary inline-flex items-center gap-2 no-underline"
             target="_blank"
             rel="noopener"
           >
@@ -445,7 +445,7 @@
   <!-- Web Apps -->
   <div class="text-center mb-8 mt-16">
     <SectionHeading id="web-apps">Web Apps</SectionHeading>
-    <p class="text-lg text-text-2 max-w-xl mx-auto mb-6">
+    <p class="text-base sm:text-lg text-text-2 max-w-xl mx-auto mb-6">
       Case Study: <code class="text-accent">hashtree.cc</code>
     </p>
     <img
