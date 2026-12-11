@@ -60,16 +60,14 @@
       onchange={(e) => handleFiles(e.currentTarget.files)}
     />
     <img src={folder} width="176" height="112" alt="" draggable="false" />
-    <span class="text-lg font-semibold">Drop a file or <span class="text-accent">browse</span></span>
+    <span class="text-lg font-semibold">Drop files or <span class="text-accent">browse</span></span>
   </label>
 
-  <div class="divider text-text-3 text-sm">or</div>
-
-  <div class="editor">
+  <div class="editor mt-5 sm:mt-6">
     <textarea
       class="block w-full text-text-1"
       aria-label="Text to share"
-      placeholder="Paste or type text here…"
+      placeholder="Paste or write text here..."
       bind:value={textValue}
       onkeydown={handleTextKeydown}
       data-testid="text-input"
@@ -83,7 +81,7 @@
         data-testid="text-save"
       >
         <span class="i-lucide-link" aria-hidden="true"></span>
-        Create link
+        Save
       </button>
     </div>
   </div>
@@ -125,20 +123,6 @@
   .drop-zone:focus-within, .editor:has(textarea:focus) {
     outline: 2px solid rgb(var(--accent));
     outline-offset: 3px;
-  }
-
-  .divider {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin: 1.375rem 0;
-  }
-
-  .divider::before, .divider::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--line);
   }
 
   .editor {
@@ -186,10 +170,6 @@
     .drop-zone img {
       width: auto;
       height: clamp(4.5rem, 12vh, 6rem);
-    }
-
-    .divider {
-      margin: 0.875rem 0;
     }
 
     .editor {

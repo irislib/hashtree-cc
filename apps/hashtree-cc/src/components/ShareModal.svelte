@@ -64,7 +64,7 @@
 {#if show && url}
   <dialog
     use:showDialog
-    aria-labelledby="share-title"
+    aria-label="Share"
     class="fixed inset-0 w-full h-full max-w-none max-h-none border-none bg-transparent text-text-1 p-4 flex-center overscroll-contain"
     oncancel={close}
     onclick={(e) => {
@@ -76,8 +76,7 @@
       class="bg-surface-1 rounded-2xl overflow-auto w-full max-w-sm max-h-full p-4"
       data-testid="share-modal"
     >
-      <div class="flex items-center justify-between mb-3">
-        <h2 class="text-lg font-semibold" id="share-title">Share link</h2>
+      <div class="flex justify-end -mt-2 mb-1">
         <button class="flex-center w-11 h-11 -mr-2 text-text-2 hover:text-text-1" aria-label="Close" onclick={close}>
           <span class="i-lucide-x"></span>
         </button>
@@ -102,7 +101,7 @@
       {#if typeof navigator !== 'undefined' && 'share' in navigator}
         <button onclick={handleNativeShare} class="btn-primary mt-3 w-full min-h-11 flex-center gap-2">
           <span class="i-lucide-share"></span>
-          Share via…
+          Share via...
         </button>
       {/if}
     </div>

@@ -8,7 +8,11 @@ const SAVE_WITH_ENTER = process.platform === 'darwin' ? 'Meta+Enter' : 'Control+
 test('page loads with Share Privately tab active', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByTestId('drop-zone')).toBeVisible();
-  await expect(page.getByTestId('file-input')).toHaveAccessibleName('Drop a file or browse');
+  await expect(page.getByRole('heading', { name: 'Share Privately' })).toBeVisible();
+  await expect(page.getByText('No accounts. No tracking. Viewable with link only.')).toBeVisible();
+  await expect(page.getByTestId('file-input')).toHaveAccessibleName('Drop files or browse');
+  await expect(page.getByTestId('text-input')).toHaveAttribute('placeholder', 'Paste or write text here...');
+  await expect(page.getByTestId('text-save')).toHaveText('Save');
 });
 
 test('can switch tabs', async ({ page }) => {
