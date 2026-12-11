@@ -290,8 +290,13 @@
           </button>
         </div>
         <p class="text-text-3 text-xs mt-2">
-          Point coding agents or scripts to the single-file Markdown guide at
-          <a href={`${baseUrl}agents.md`} class="text-accent hover:underline">agents.md</a>
+          Point coding agents or scripts to the
+          <a
+            href="https://git.iris.to/#/npub1xdhnr9mrv47kkrn95k6cwecearydeh8e895990n3acntwvmgk2dsdeeycm/hashtree/README.md"
+            class="text-accent hover:underline"
+            target="_blank"
+            rel="noopener"
+          >hashtree README</a>
           (<a href={`${baseUrl}llms.txt`} class="text-accent hover:underline">llms.txt</a>)
           for <code class="text-accent">hashtree-cli</code>
           (<code class="text-accent">htree</code> + <code class="text-accent">git-remote-htree</code>),
@@ -369,7 +374,12 @@
     </p>
     <p class="text-text-3 text-xs mb-1">
       Agent &amp; CLI guide:
-      <a href={`${baseUrl}agents.md`} class="text-accent hover:underline">agents.md</a>
+      <a
+        href="https://git.iris.to/#/npub1xdhnr9mrv47kkrn95k6cwecearydeh8e895990n3acntwvmgk2dsdeeycm/hashtree/README.md"
+        class="text-accent hover:underline"
+        target="_blank"
+        rel="noopener"
+      >hashtree README</a>
       &middot; Spec:
       <a
         href="https://github.com/nostr-protocol/nips/blob/master/34.md"

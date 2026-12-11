@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const distDir = resolve(import.meta.dirname, '..', 'dist');
@@ -30,15 +30,15 @@ test('portable hashtree.cc build ships the canonical install command', () => {
   assert(!bundle.includes(legacyGithubInstallPattern), 'expected built bundle to avoid the legacy GitHub release download command');
 });
 
-test('portable hashtree.cc build ships single-file agents.md and llms.txt guides', () => {
-  const agentsMd = readFileSync(resolve(distDir, 'agents.md'), 'utf8');
+test('portable hashtree.cc build ships a minimal llms.txt pointing to canonical hashtree README', () => {
   const llmsTxt = readFileSync(resolve(distDir, 'llms.txt'), 'utf8');
 
-  assert(agentsMd.includes('cargo install hashtree-cli'), 'expected agents.md to document hashtree-cli install');
-  assert(agentsMd.includes('git-remote-htree'), 'expected agents.md to document git-remote-htree');
-  assert(agentsMd.includes('htree pr create'), 'expected agents.md to document htree pr workflow');
-  assert(agentsMd.includes('https://ngit.dev/install'), 'expected agents.md to document ngit install');
-  assert(llmsTxt.includes('https://hashtree.cc/agents.md'), 'expected llms.txt to link agents.md');
+  assert(!existsSync(resolve(distDir, 'agents.md')), 'expected no duplicated agents.md copy');
+  assert(
+    llmsTxt.includes('https://raw.githubusercontent.com/mmalmi/hashtree/master/README.md'),
+    'expected llms.txt to link the canonical hashtree README',
+  );
+  assert(llmsTxt.includes('https://ngit.dev/install'), 'expected llms.txt to link ngit');
 });
 
 test('portable hashtree.cc build includes the Iris: The Freedom Toolkit footer link', () => {

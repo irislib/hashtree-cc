@@ -2,25 +2,8 @@
 
 > Content-addressed storage for files, apps, and Git over Blossom servers, Nostr relays, and FIPS peers. No hosting account, DNS, email, or provider signup is required.
 
-## Agent & CLI Guide
+## Quick start (single source of truth)
 
-- [Hashtree for humans and agents](https://hashtree.cc/agents.md): Complete single-file workflow covering installation (`hashtree-cli` = `htree` + `git-remote-htree`, plus optional `ngit`), isolated agent identities, `htree` content commands, `htree://` Git push/clone/visibility, and NIP-34 pull requests and issues.
-
-## Install
-
-Install `hashtree-cli` to get both `htree` (identity, content, daemon, `htree pr`, `htree issue`) and `git-remote-htree` (Git remote helper for `htree://` URLs):
-
-```sh
-curl -fsSL https://upload.iris.to/npub1xdhnr9mrv47kkrn95k6cwecearydeh8e895990n3acntwvmgk2dsdeeycm/releases%2Fhashtree/latest/install.sh -o /tmp/install-hashtree.sh
-sh /tmp/install-hashtree.sh
-# or: cargo install hashtree-cli
-```
-
-Install `ngit` (`https://ngit.dev/install`, or `cargo install ngit`) when you also need NIP-34 PR status updates (`applied`/`close`/`reopen`/`draft`), kind `1617` patches, labels, CI inspection, or `nostr://` (Grasp) repositories. Run `ngit --help` and target `htree://` repos with `--repo nostr://<owner-npub>/<repo>`.
-
-## Links
-
-- [Hashtree source (Iris Git)](https://git.iris.to/#/npub1xdhnr9mrv47kkrn95k6cwecearydeh8e895990n3acntwvmgk2dsdeeycm/hashtree)
-- [Hashtree source (GitHub mirror)](https://github.com/mmalmi/hashtree)
-- [Iris Git web viewer](https://git.iris.to/)
-- [Protocol specification](https://git.iris.to/#/npub1xdhnr9mrv47kkrn95k6cwecearydeh8e895990n3acntwvmgk2dsdeeycm/hashtree-spec)
+- [Hashtree README (plain Markdown)](https://raw.githubusercontent.com/mmalmi/hashtree/master/README.md): Install `hashtree-cli` (`htree` + `git-remote-htree`), optional `ngit`, agent identity, `htree://` Git workflow, and NIP-34 PR/issue commands.
+- [Hashtree source on Iris Git](https://git.iris.to/#/npub1xdhnr9mrv47kkrn95k6cwecearydeh8e895990n3acntwvmgk2dsdeeycm/hashtree)
+- [ngit installer](https://ngit.dev/install): Optional full NIP-34 CLI (`ngit --help`).
