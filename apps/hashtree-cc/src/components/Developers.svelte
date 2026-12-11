@@ -25,7 +25,7 @@
 
   const installCmd = 'curl -fsSL https://upload.iris.to/npub1xdhnr9mrv47kkrn95k6cwecearydeh8e895990n3acntwvmgk2dsdeeycm/releases%2Fhashtree/latest/install.sh | sh';
   const cargoCmd = 'cargo install hashtree-cli';
-  const cloneCmd = 'git clone htree://npub1dqgr6ds2kdauzpqtvpt2ldc5ca4spemj4n4jnjcvn7496x45gnesls5j6g/hashtree';
+  const cloneCmd = 'git clone htree://npub1xdhnr9mrv47kkrn95k6cwecearydeh8e895990n3acntwvmgk2dsdeeycm/hashtree';
   const pushCmd = 'git push htree://self/myrepo master';
   const publicCmd = 'htree://self/myrepo';
   const linkVisibleCmd = 'htree://self/myrepo#link-visible';
@@ -289,6 +289,14 @@
             {/if}
           </button>
         </div>
+        <p class="text-text-3 text-xs mt-2">
+          Point coding agents or scripts to the single-file Markdown guide at
+          <a href={`${baseUrl}agents.md`} class="text-accent hover:underline">agents.md</a>
+          (<a href={`${baseUrl}llms.txt`} class="text-accent hover:underline">llms.txt</a>)
+          for <code class="text-accent">hashtree-cli</code>
+          (<code class="text-accent">htree</code> + <code class="text-accent">git-remote-htree</code>),
+          <code class="text-accent">ngit</code>, and NIP-34 PR workflows.
+        </p>
       </div>
 
     </div>
@@ -353,10 +361,16 @@
       Nostr Pull Requests (NIP-34)
     </h3>
     <p class="text-text-2 text-sm mb-2">
-      Open, review, and merge git pull requests over Nostr using NIP-34, directly in the web app.
+      Open, review, and merge git pull requests over Nostr using NIP-34 — in the web app,
+      via <code class="text-accent">htree pr</code> / <code class="text-accent">htree issue</code>
+      (included with <code class="text-accent">hashtree-cli</code>), or with
+      <a href="https://ngit.dev/install" class="text-accent hover:underline" target="_blank" rel="noopener">ngit</a>
+      (<code class="text-accent">ngit --repo nostr://&lt;npub&gt;/&lt;repo&gt;</code>).
     </p>
     <p class="text-text-3 text-xs mb-1">
-      Spec:
+      Agent &amp; CLI guide:
+      <a href={`${baseUrl}agents.md`} class="text-accent hover:underline">agents.md</a>
+      &middot; Spec:
       <a
         href="https://github.com/nostr-protocol/nips/blob/master/34.md"
         class="text-accent hover:underline"

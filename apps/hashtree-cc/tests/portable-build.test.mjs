@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-const distIndexPath = resolve(import.meta.dirname, '..', 'dist', 'index.html');
-const distAssetsPath = resolve(import.meta.dirname, '..', 'dist', 'assets');
+const distDir = resolve(import.meta.dirname, '..', 'dist');
+const distIndexPath = resolve(distDir, 'index.html');
+const distAssetsPath = resolve(distDir, 'assets');
 const installCommand =
   'curl -fsSL https://upload.iris.to/npub1xdhnr9mrv47kkrn95k6cwecearydeh8e895990n3acntwvmgk2dsdeeycm/releases%2Fhashtree/latest/install.sh | sh';
 const legacyGithubInstallPattern = 'https://github.com/mmalmi/hashtree/releases/latest/download/';
@@ -27,6 +28,17 @@ test('portable hashtree.cc build ships the canonical install command', () => {
 
   assert(bundle.includes(installCommand), 'expected built bundle to contain the install.sh bootstrap command');
   assert(!bundle.includes(legacyGithubInstallPattern), 'expected built bundle to avoid the legacy GitHub release download command');
+});
+
+test('portable hashtree.cc build ships single-file agents.md and llms.txt guides', () => {
+  const agentsMd = readFileSync(resolve(distDir, 'agents.md'), 'utf8');
+  const llmsTxt = readFileSync(resolve(distDir, 'llms.txt'), 'utf8');
+
+  assert(agentsMd.includes('cargo install hashtree-cli'), 'expected agents.md to document hashtree-cli install');
+  assert(agentsMd.includes('git-remote-htree'), 'expected agents.md to document git-remote-htree');
+  assert(agentsMd.includes('htree pr create'), 'expected agents.md to document htree pr workflow');
+  assert(agentsMd.includes('https://ngit.dev/install'), 'expected agents.md to document ngit install');
+  assert(llmsTxt.includes('https://hashtree.cc/agents.md'), 'expected llms.txt to link agents.md');
 });
 
 test('portable hashtree.cc build includes the Iris: The Freedom Toolkit footer link', () => {
