@@ -66,6 +66,10 @@ test('developers tab links FIPS and Iris Apps', async ({ page }) => {
   await expect(callout).toBeVisible();
   await expect(callout).toContainText('Use and share apps and files without relying on web servers, domain names, or even internet access.');
   await expect(callout.getByRole('link', { name: 'apps.iris.to' })).toHaveAttribute('href', 'https://apps.iris.to/');
+  const screenshot = callout.getByRole('img', { name: 'Iris Apps launcher' });
+  await screenshot.scrollIntoViewIfNeeded();
+  await expect(screenshot).toBeInViewport();
+  await screenshot.evaluate((image: HTMLImageElement) => image.decode());
 });
 
 function mockBlossom(page: import('@playwright/test').Page, expectedHash: string, content: string | Buffer) {

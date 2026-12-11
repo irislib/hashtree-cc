@@ -25,3 +25,21 @@ test('keyboard users can choose a file or move on to the text editor', async ({ 
   await page.keyboard.press('Tab');
   await expect(page.getByRole('textbox', { name: 'Text to share' })).toBeFocused();
 });
+
+test('developer instructions stay readable on wide screens and commands wrap on phones', async ({ page }) => {
+  await page.setViewportSize({ width: 1600, height: 900 });
+  await page.goto('/#/dev');
+  const instructions = page.getByText('macOS/Linux shell bootstrap', { exact: false });
+  await expect(instructions).toBeVisible();
+  expect(await instructions.evaluate(el => el.clientWidth)).toBeLessThanOrEqual(720);
+  expect(await instructions.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(15);
+
+  await page.setViewportSize({ width: 320, height: 568 });
+  const clone = page.locator('code').filter({ hasText: 'git clone htree://' });
+  await expect(clone).toBeVisible();
+  expect(await clone.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await page.context().grantPermissions(['clipboard-write', 'clipboard-read']);
+  await page.getByRole('button', { name: 'Copy command' }).nth(2).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await clone.textContent());
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
