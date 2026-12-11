@@ -32,13 +32,10 @@
 
 <a
   href="/#/settings"
-  class="inline-flex items-center h-11 gap-1.5 no-underline text-text-2 hover:text-accent"
-  {title}
-  aria-label={`Network settings, ${title}`}
+  class="flex flex-col items-center px-2 py-1 no-underline text-sm"
+  title={title}
   data-testid="connectivity-indicator"
 >
   <span class="i-lucide-wifi" style="color: {color}"></span>
-  <span class="text-sm font-medium tabular-nums">{totalConnections}</span>
-  <span class="h-4 w-px bg-surface-3 mx-1 sm:mx-2"></span>
-  <span class="i-lucide-settings"></span>
+  <span class="text-xs -mt-1" style="color: {color}">{totalConnections}</span>
 </a>

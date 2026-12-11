@@ -46,8 +46,7 @@ export default defineConfig({
         2: 'rgb(var(--text-2) / <alpha-value>)',
         3: 'rgb(var(--text-3) / <alpha-value>)',
       },
-      accent: 'rgb(var(--accent) / <alpha-value>)',
-      primary: '#7147df',
+      accent: '#916dfe',
       success: '#2ba640',
       danger: '#ff0000',
     },
@@ -55,7 +54,7 @@ export default defineConfig({
   shortcuts: {
     'flex-center': 'flex items-center justify-center',
     'btn': 'px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-100 select-none disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer',
-    'btn-primary': 'btn bg-primary text-white hover:bg-primary/90',
+    'btn-primary': 'btn bg-accent text-white hover:bg-accent/80',
     'btn-ghost': 'btn bg-surface-2 text-text-1 hover:bg-surface-3',
   },
   preflights: [

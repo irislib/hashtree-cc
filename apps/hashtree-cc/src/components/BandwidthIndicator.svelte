@@ -38,7 +38,7 @@
 
 <a
   href="/#/settings"
-  class="flex flex-col items-end text-[11px] no-underline font-mono leading-tight whitespace-nowrap"
+  class="flex flex-col items-end text-[11px] no-underline font-mono leading-tight whitespace-nowrap min-w-20"
   title={`Upload: ${formatRate(rates.up)}, Download: ${formatRate(rates.down)}`}
   data-testid="bandwidth-indicator"
 >

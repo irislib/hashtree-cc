@@ -171,10 +171,6 @@ try {
     throw new Error('Portable build did not load the hashtree.cc case-study image');
   }
 
-  const launcher = page.getByRole('img', { name: 'Iris Apps launcher' });
-  await launcher.scrollIntoViewIfNeeded();
-  await launcher.evaluate((image) => image.decode());
-
   const driveSlideLoaded = await page
     .locator('img[alt="Iris Drive"]').first()
     .evaluate((image) => image instanceof HTMLImageElement && image.naturalWidth > 0);

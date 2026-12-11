@@ -178,7 +178,7 @@
     const data = new TextEncoder().encode(editText);
     const mimeType = getMimeType() || 'text/plain';
     editing = false;
-    await uploadBuffer(data, decodedFileName, mimeType);
+    await uploadBuffer(data, decodeURIComponent(fileName), mimeType);
   }
 
   function handleKeydown(e: KeyboardEvent) {
@@ -205,14 +205,11 @@
 <svelte:window onkeydown={handleKeydown} />
 
 <div class="py-8" data-testid="file-viewer">
-  <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-    <div class="flex items-baseline min-w-0 gap-2">
-      <h1 class="text-lg font-semibold truncate" title={decodedFileName}>{decodedFileName}</h1>
-      {#if fileSize > 0}
-        <span class="text-text-3 text-sm shrink-0">{formatSize(fileSize)}</span>
-      {/if}
+  <div class="mb-4 flex items-center justify-between gap-4">
+    <div class="min-w-0">
+      <h2 class="text-text-1 text-lg font-medium truncate">{decodeURIComponent(fileName)}{#if fileSize > 0}<span class="text-text-3 text-sm font-normal ml-2">{formatSize(fileSize)}</span>{/if}</h2>
     </div>
-    <div class="actions flex items-center gap-2 shrink-0">
+    <div class="flex items-center gap-2 shrink-0">
       {#if isText && status === 'loaded' && !editing}
         <button class="btn-ghost text-sm" onclick={() => { navigator.clipboard.writeText(textContent); copiedText = true; setTimeout(() => { copiedText = false; }, 2000); }} title="Copy text">
           {#if copiedText}
@@ -230,7 +227,7 @@
           <span class="i-lucide-download"></span>
         </button>
       {/if}
-      <button class="btn-primary ml-auto sm:ml-0" onclick={share} title="Share">
+      <button class="btn-ghost text-sm" onclick={share} title="Share">
         <span class="i-lucide-share mr-1"></span> Share
       </button>
     </div>
@@ -247,7 +244,7 @@
     </div>
   {:else if isImage}
     <div class="flex justify-center">
-      <img src={blobUrl} alt={decodedFileName} class="max-w-full max-h-[80vh] rounded-lg" data-testid="viewer-image" />
+      <img src={blobUrl} alt={fileName} class="max-w-full max-h-[80vh] rounded-lg" data-testid="viewer-image" />
     </div>
   {:else if isVideo}
     <div class="flex justify-center">
@@ -277,12 +274,12 @@
         </div>
       </div>
     {:else}
-      <pre class="bg-surface-1 rounded-xl p-4 sm:p-6 text-sm overflow-auto max-h-[80vh] whitespace-pre-wrap break-words" data-testid="viewer-text">{textContent}</pre>
+      <pre class="bg-surface-1 rounded-xl p-6 text-text-1 text-sm overflow-auto max-h-[80vh] whitespace-pre-wrap break-all" data-testid="viewer-text">{textContent}</pre>
     {/if}
   {:else}
     <div class="bg-surface-1 rounded-xl p-8 text-center" data-testid="viewer-download">
       <div class="i-lucide-file text-4xl text-text-3 mx-auto mb-4"></div>
-      <p class="text-text-1 font-medium mb-2 break-words">{decodedFileName}</p>
+      <p class="text-text-1 font-medium mb-2">{decodeURIComponent(fileName)}</p>
       <button class="btn-primary" onclick={download}>
         <span class="i-lucide-download mr-2"></span>
         Download
@@ -290,9 +287,3 @@
     </div>
   {/if}
 </div>
-
-<style>
-  .actions button {
-    min-height: 2.75rem;
-  }
-</style>

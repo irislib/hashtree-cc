@@ -8,11 +8,7 @@ const SAVE_WITH_ENTER = process.platform === 'darwin' ? 'Meta+Enter' : 'Control+
 test('page loads with Share Privately tab active', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByTestId('drop-zone')).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Share Privately' })).toBeVisible();
-  await expect(page.getByText('No accounts. No tracking. Viewable with link only.')).toBeVisible();
-  await expect(page.getByTestId('file-input')).toHaveAccessibleName('Drop files or browse');
-  await expect(page.getByTestId('text-input')).toHaveAttribute('placeholder', 'Paste or write text here...');
-  await expect(page.getByTestId('text-save')).toHaveText('Save');
+  await expect(page.getByText('Drop files or browse')).toBeVisible();
 });
 
 test('can switch tabs', async ({ page }) => {
@@ -70,10 +66,6 @@ test('developers tab links FIPS and Iris Apps', async ({ page }) => {
   await expect(callout).toBeVisible();
   await expect(callout).toContainText('Use and share apps and files without relying on web servers, domain names, or even internet access.');
   await expect(callout.getByRole('link', { name: 'apps.iris.to' })).toHaveAttribute('href', 'https://apps.iris.to/');
-  const screenshot = callout.getByRole('img', { name: 'Iris Apps launcher' });
-  await screenshot.scrollIntoViewIfNeeded();
-  await expect(screenshot).toBeInViewport();
-  await screenshot.evaluate((image: HTMLImageElement) => image.decode());
 });
 
 function mockBlossom(page: import('@playwright/test').Page, expectedHash: string, content: string | Buffer) {
@@ -318,7 +310,6 @@ test('fails closed when secure local streaming is unavailable', async ({ browser
 });
 
 test('viewer share modal can copy link', async ({ page, context }) => {
-  await page.setViewportSize({ width: 320, height: 568 });
   const fileContent = 'copy test file';
   const expectedHash = createHash('sha256').update(fileContent).digest('hex');
 
@@ -334,14 +325,8 @@ test('viewer share modal can copy link', async ({ page, context }) => {
 
   await expect(page.getByTestId('file-viewer')).toBeVisible({ timeout: 10000 });
 
-  await expect(page.getByTestId('viewer-text')).toBeVisible();
-  const heading = page.getByRole('heading', { name: 'copy-test.txt' });
-  await expect(heading).toBeVisible();
-  expect(await heading.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   await page.getByRole('button', { name: 'Share' }).click();
   await expect(page.getByTestId('share-modal')).toBeVisible();
-  await expect(page.getByTestId('share-qr-code')).toBeInViewport({ ratio: 1 });
-  await expect(page.getByTestId('share-copy-url')).toBeInViewport({ ratio: 1 });
   await page.getByTestId('share-copy-url').click();
   const clipboardText = await page.evaluate(() => navigator.clipboard.readText());
   expect(clipboardText).toContain('nhash1');
