@@ -9,6 +9,13 @@
 import { getRawHtreePath, parseImmutableHtreePath } from '@hashtree/worker/htree-path';
 import { precacheAndRoute } from 'workbox-precaching';
 import { createInactivityTimer, type InactivityTimer } from './lib/inactivityTimeout';
+import {
+  createHardenedErrorResponse,
+  hardenHtreeResponse,
+  hardenHtreeResponseHeaders,
+  isSameOriginHtreeRequest,
+  resolveHtreeRequestPolicy,
+} from './lib/swHtreeSecurity';
 
 declare let self: ServiceWorkerGlobalScope & {
   __WB_MANIFEST: Array<unknown>;
@@ -84,6 +91,9 @@ interface PendingRequest {
   timeout: InactivityTimer;
   head: boolean;
   trackedDownload: boolean;
+  filePath: string;
+  forceAttachment: boolean;
+  downgradeToBinary: boolean;
   writer?: WritableStreamDefaultWriter<Uint8Array>;
 }
 
@@ -106,69 +116,9 @@ async function broadcastTransferActivity(): Promise<void> {
   }
 }
 
-function guessMimeType(path: string): string {
-  const ext = path.split('.').pop()?.toLowerCase() || '';
-  const map: Record<string, string> = {
-    jpg: 'image/jpeg',
-    jpeg: 'image/jpeg',
-    png: 'image/png',
-    gif: 'image/gif',
-    webp: 'image/webp',
-    svg: 'image/svg+xml',
-    ico: 'image/x-icon',
-    bmp: 'image/bmp',
-    avif: 'image/avif',
-    mp4: 'video/mp4',
-    webm: 'video/webm',
-    ogg: 'video/ogg',
-    mov: 'video/quicktime',
-    avi: 'video/x-msvideo',
-    mkv: 'video/x-matroska',
-    mp3: 'audio/mpeg',
-    wav: 'audio/wav',
-    flac: 'audio/flac',
-    m4a: 'audio/mp4',
-    aac: 'audio/aac',
-    opus: 'audio/opus',
-    pdf: 'application/pdf',
-    txt: 'text/plain',
-    md: 'text/markdown',
-    json: 'application/json',
-    html: 'text/html',
-    css: 'text/css',
-    js: 'application/javascript',
-  };
-  return map[ext] || 'application/octet-stream';
-}
-
-function normalizeMimeType(value: string | null | undefined): string | null {
-  const trimmed = `${value ?? ''}`.trim().toLowerCase();
-  if (!trimmed || trimmed === 'application/octet-stream') {
-    return null;
-  }
-  if (trimmed === 'audio/mp3') {
-    return 'audio/mpeg';
-  }
-  if (trimmed === 'audio/x-wav') {
-    return 'audio/wav';
-  }
-  return trimmed;
-}
-
 function parsePositiveInteger(value: string | null): number | undefined {
   const parsed = Number.parseInt(`${value ?? ''}`.trim(), 10);
   return Number.isFinite(parsed) && parsed > 0 ? parsed : undefined;
-}
-
-function addCORSHeaders(response: Response): Response {
-  const headers = new Headers(response.headers);
-  headers.set('Access-Control-Allow-Origin', '*');
-  headers.set('Cross-Origin-Resource-Policy', 'cross-origin');
-  return new Response(response.body, {
-    status: response.status,
-    statusText: response.statusText,
-    headers,
-  });
 }
 
 function getPort(clientId?: string | null, clientKey?: string | null): MessagePort | null {
@@ -269,14 +219,19 @@ function handleWorkerMessage(event: MessageEvent<WorkerMessage>): void {
   switch (message.type) {
     case 'headers': {
       pending.timeout.touch();
+      const status = message.status || 200;
       const headers = new Headers(message.headers || {});
-      headers.set('Access-Control-Allow-Origin', '*');
-      headers.set('Cross-Origin-Resource-Policy', 'cross-origin');
+      hardenHtreeResponseHeaders(headers, {
+        filePath: pending.filePath,
+        forceAttachment: pending.forceAttachment,
+        downgradeToBinary: pending.downgradeToBinary,
+        status,
+      });
 
       if (pending.head) {
         clearPending(message.requestId);
         pending.resolve(new Response(null, {
-          status: message.status || 200,
+          status,
           headers,
         }));
         return;
@@ -285,7 +240,7 @@ function handleWorkerMessage(event: MessageEvent<WorkerMessage>): void {
       const { readable, writable } = new TransformStream<Uint8Array>();
       pending.writer = writable.getWriter();
       pending.resolve(new Response(readable, {
-        status: message.status || 200,
+        status,
         headers,
       }));
       return;
@@ -313,7 +268,11 @@ function handleWorkerMessage(event: MessageEvent<WorkerMessage>): void {
   }
 }
 
-function serveViaWorker(request: HtreeFileRequest, port: MessagePort): Promise<Response> {
+function serveViaWorker(
+  request: HtreeFileRequest,
+  port: MessagePort,
+  security: { forceAttachment: boolean; downgradeToBinary: boolean },
+): Promise<Response> {
   return new Promise<Response>((resolve, reject) => {
     const trackedDownload = !!request.download && !request.head;
     if (trackedDownload) {
@@ -334,6 +293,9 @@ function serveViaWorker(request: HtreeFileRequest, port: MessagePort): Promise<R
       timeout,
       head: !!request.head,
       trackedDownload,
+      filePath: request.path,
+      forceAttachment: security.forceAttachment,
+      downgradeToBinary: security.downgradeToBinary,
     });
 
     port.postMessage(request);
@@ -408,7 +370,12 @@ async function createNhashResponse(
   const clientKey = url.searchParams.get('htree_c');
   const rangeHeader = request.headers.get('Range');
   const rangeMatch = rangeHeader ? /bytes=(\d+)-(\d+)?/i.exec(rangeHeader) : null;
-  const mimeType = normalizeMimeType(url.searchParams.get('htree_t')) ?? guessMimeType(filePath);
+  const explicitDownload = url.searchParams.get('download') === '1';
+  const policy = resolveHtreeRequestPolicy(
+    filePath,
+    url.searchParams.get('htree_t'),
+    explicitDownload,
+  );
   const sizeHint = parsePositiveInteger(url.searchParams.get('htree_s'));
   const buildMessage = (): HtreeFileRequest => ({
     type: 'hashtree-file',
@@ -419,8 +386,8 @@ async function createNhashResponse(
     end: rangeMatch && rangeMatch[2] ? Number(rangeMatch[2]) : undefined,
     rangeHeader,
     sizeHint,
-    mimeType,
-    download: url.searchParams.get('download') === '1',
+    mimeType: policy.mimeType,
+    download: explicitDownload,
     head: request.method === 'HEAD',
   });
 
@@ -429,12 +396,12 @@ async function createNhashResponse(
     void requestWorkerPortReconnect(clientId, clientKey);
     port = await waitForWorkerPort(() => getPort(clientId, clientKey));
     if (!port) {
-      return new Response('Worker port not available', { status: 503 });
+      return createHardenedErrorResponse('Worker port not available', 503);
     }
   }
 
   try {
-    return await serveViaWorker(buildMessage(), port);
+    return await serveViaWorker(buildMessage(), port, policy);
   } catch (error) {
     dropWorkerPortRegistration(port, clientId, clientKey);
     void requestWorkerPortReconnect(clientId, clientKey);
@@ -445,14 +412,14 @@ async function createNhashResponse(
     );
     if (!retryPort) {
       const message = error instanceof Error ? error.message : 'Streaming failed';
-      return new Response(message, { status: 500 });
+      return createHardenedErrorResponse(message, 500);
     }
 
     try {
-      return await serveViaWorker(buildMessage(), retryPort);
+      return await serveViaWorker(buildMessage(), retryPort, policy);
     } catch (retryError) {
       const message = retryError instanceof Error ? retryError.message : 'Streaming failed';
-      return new Response(message, { status: 500 });
+      return createHardenedErrorResponse(message, 500);
     }
   }
 }
@@ -461,21 +428,36 @@ self.addEventListener('fetch', (event: FetchEvent) => {
   if (event.request.method !== 'GET' && event.request.method !== 'HEAD') return;
 
   const url = new URL(event.request.url);
+  if (!isSameOriginHtreeRequest(url, self.location.origin)) return;
   const rawPath = getRawHtreePath(url);
   if (!rawPath.startsWith('/htree/')) return;
 
   const immutablePath = parseImmutableHtreePath(rawPath);
   if (immutablePath) {
     const { nhash, filePath } = immutablePath;
+    const targetFilePath = filePath || 'file';
+    const policy = resolveHtreeRequestPolicy(
+      targetFilePath,
+      url.searchParams.get('htree_t'),
+      url.searchParams.get('download') === '1',
+    );
     event.respondWith(
-      createNhashResponse(nhash, filePath || 'file', event.request, event.clientId).then(addCORSHeaders)
+      createNhashResponse(nhash, targetFilePath, event.request, event.clientId).then((response) =>
+        hardenHtreeResponse(response, {
+          filePath: targetFilePath,
+          forceAttachment: policy.forceAttachment,
+          downgradeToBinary: policy.downgradeToBinary,
+        }),
+      ),
     );
     return;
   }
 
   const parts = rawPath.slice(1).split('/');
   if (parts.length >= 3 && parts[1].startsWith('npub1')) {
-    event.respondWith(new Response('npub routes are not available in hashtree-cc', { status: 501 }));
+    event.respondWith(
+      createHardenedErrorResponse('npub routes are not available in hashtree-cc', 501),
+    );
     return;
   }
 });

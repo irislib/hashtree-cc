@@ -26,7 +26,7 @@
   let fileSize = $state(0);
 
   const ext = $derived(fileName.split('.').pop()?.toLowerCase() ?? '');
-  const isImage = $derived(['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'ico', 'bmp', 'avif'].includes(ext));
+  const isImage = $derived(['png', 'jpg', 'jpeg', 'gif', 'webp', 'ico', 'bmp', 'avif'].includes(ext));
   const isVideo = $derived(['mp4', 'webm', 'ogg', 'mov', 'avi', 'mkv'].includes(ext));
   const isAudio = $derived(['mp3', 'wav', 'flac', 'm4a', 'aac', 'opus'].includes(ext));
   const isText = $derived(['txt', 'md', 'json', 'csv', 'xml', 'html', 'css', 'js', 'ts', 'py', 'rs', 'go', 'sh', 'toml', 'yaml', 'yml', 'log', 'ini', 'cfg', 'conf', 'env', 'svelte', 'jsx', 'tsx'].includes(ext));
@@ -146,8 +146,8 @@
 
   function getMimeType(): string | undefined {
     if (isImage) {
-      const map: Record<string, string> = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml', ico: 'image/x-icon', bmp: 'image/bmp', avif: 'image/avif' };
-      return map[ext] ?? `image/${ext}`;
+      const map: Record<string, string> = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', ico: 'image/x-icon', bmp: 'image/bmp', avif: 'image/avif' };
+      return map[ext];
     }
     if (isVideo) {
       const map: Record<string, string> = { mp4: 'video/mp4', webm: 'video/webm', ogg: 'video/ogg', mov: 'video/quicktime', avi: 'video/x-msvideo', mkv: 'video/x-matroska' };
