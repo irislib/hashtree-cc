@@ -28,6 +28,10 @@ test('portable hashtree.cc build ships the canonical install command', () => {
 
   assert(bundle.includes(installCommand), 'expected built bundle to contain the install.sh bootstrap command');
   assert(!bundle.includes(legacyGithubInstallPattern), 'expected built bundle to avoid the legacy GitHub release download command');
+  assert(bundle.includes('| sh -s -- /usr/local/bin'), 'expected system-wide install note to pass args via sh -s --');
+  assert(bundle.includes('htree push &lt;cid|nhash&gt;'), 'expected htree push command to document required <cid|nhash> argument');
+  assert(bundle.includes('create, list, view, comment, merge, close, reopen, draft'), 'expected htree pr subcommands to match hashtree-cli');
+  assert(bundle.includes('list, view, create, comment, resolve, close, reopen'), 'expected htree issue subcommands to match hashtree-cli');
 });
 
 test('portable hashtree.cc build ships a minimal llms.txt pointing to canonical hashtree README', () => {
@@ -37,6 +41,10 @@ test('portable hashtree.cc build ships a minimal llms.txt pointing to canonical 
   assert(
     llmsTxt.includes('https://raw.githubusercontent.com/mmalmi/hashtree/master/README.md'),
     'expected llms.txt to link the canonical hashtree README',
+  );
+  assert(
+    llmsTxt.includes('https://raw.githubusercontent.com/mmalmi/hashtree/master/plugins/hashtree-git/README.md'),
+    'expected llms.txt to link the canonical agent plugin README',
   );
   assert(llmsTxt.includes('https://ngit.dev/install'), 'expected llms.txt to link ngit');
 });

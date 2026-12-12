@@ -23,8 +23,8 @@ pnpm test:portable
 pnpm release:site -- --skip-cloudflare
 ```
 
-The release scripts require the immutable public `htree 0.2.142` CLI. Set
-`HTREE_BIN` to an extracted release binary or put that exact version on `PATH`.
+The release scripts require `htree` `0.2.142` or newer. Set
+`HTREE_BIN` to an extracted release binary or put it on `PATH`.
 
 Cloudflare deployment uses the reviewed local Wrangler 4.78.0 installation on
 macOS arm64. Set `WRANGLER_NODE_MODULES` to its absolute `node_modules` directory.

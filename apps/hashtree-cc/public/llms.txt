@@ -4,6 +4,7 @@
 
 ## Quick start (single source of truth)
 
-- [Hashtree README (plain Markdown)](https://raw.githubusercontent.com/mmalmi/hashtree/master/README.md): Install `hashtree-cli` (`htree` + `git-remote-htree`), optional `ngit`, agent identity, `htree://` Git workflow, and NIP-34 PR/issue commands.
+- [Hashtree README (plain Markdown)](https://raw.githubusercontent.com/mmalmi/hashtree/master/README.md): Install `hashtree-cli` (`htree` + `git-remote-htree`), optional `ngit`, agent identity, `htree://` Git workflow, and NIP-34 PR/issue commands (`htree pr` / `htree issue`).
+- [Hashtree Git agent plugin](https://raw.githubusercontent.com/mmalmi/hashtree/master/plugins/hashtree-git/README.md): Portable skill and plugin install instructions for Codex, Claude Code, Grok, and Hermes.
 - [Hashtree source on Iris Git](https://git.iris.to/#/npub1xdhnr9mrv47kkrn95k6cwecearydeh8e895990n3acntwvmgk2dsdeeycm/hashtree)
-- [ngit installer](https://ngit.dev/install): Optional full NIP-34 CLI (`ngit --help`).
+- [ngit installer](https://ngit.dev/install): Optional NIP-34 CLI (`ngit --help`) for labels, kind `1617` patches, CI, or `nostr://` (Grasp) repos.

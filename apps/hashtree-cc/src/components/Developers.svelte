@@ -259,7 +259,15 @@
             {/if}
           </button>
         </div>
-        <p class="text-text-3 text-xs mt-2">macOS/Linux shell bootstrap. Installs to <code class="text-accent">~/.local/bin</code> by default. For a system-wide install, pass <code class="text-accent">/usr/local/bin</code>. On Windows, download the latest <code class="text-accent">hashtree-x86_64-pc-windows-msvc.zip</code> asset, extract it, and add the three <code class="text-accent">.exe</code> files to your PATH. Or with Cargo: <code class="text-accent">{cargoCmd}</code></p>
+        <p class="text-text-3 text-xs mt-2">
+          macOS/Linux shell bootstrap. Installs <code class="text-accent">htree</code>, <code class="text-accent">htree-cashu</code>, and <code class="text-accent">git-remote-htree</code> into <code class="text-accent">~/.local/bin</code> by default (for a system-wide install, use <code class="text-accent">| sh -s -- /usr/local/bin</code>). On Windows, download the latest <code class="text-accent">hashtree-x86_64-pc-windows-msvc.zip</code> asset, extract it, and add the three <code class="text-accent">.exe</code> files to your PATH. Or install with Cargo (<code class="text-accent">{cargoCmd}</code>) or
+          <a
+            href="https://git.iris.to/#/npub1xdhnr9mrv47kkrn95k6cwecearydeh8e895990n3acntwvmgk2dsdeeycm/hashtree/rust/README.md"
+            class="text-accent hover:underline"
+            target="_blank"
+            rel="noopener"
+          >Homebrew</a>.
+        </p>
       </div>
 
       <div>
@@ -274,7 +282,9 @@
             {/if}
           </button>
         </div>
-        <p class="text-text-3 text-xs mt-2">Outputs a <code class="text-accent">htree://npub.../reponame</code> link you can share with anyone.</p>
+        <p class="text-text-3 text-xs mt-2">
+          <code class="text-accent">self</code> uses your auto-generated key in <code class="text-accent">~/.hashtree/keys</code> (<code class="text-accent">htree user</code> prints your <code class="text-accent">npub</code>) and outputs a shareable <code class="text-accent">htree://npub.../myrepo</code> link.
+        </p>
       </div>
 
       <div>
@@ -298,6 +308,13 @@
             rel="noopener"
           >hashtree README</a>
           (<a href={`${baseUrl}llms.txt`} class="text-accent hover:underline">llms.txt</a>)
+          or install the
+          <a
+            href="https://git.iris.to/#/npub1xdhnr9mrv47kkrn95k6cwecearydeh8e895990n3acntwvmgk2dsdeeycm/hashtree/plugins/hashtree-git/README.md"
+            class="text-accent hover:underline"
+            target="_blank"
+            rel="noopener"
+          >agent plugin</a>
           for <code class="text-accent">hashtree-cli</code>
           (<code class="text-accent">htree</code> + <code class="text-accent">git-remote-htree</code>),
           <code class="text-accent">ngit</code>, and NIP-34 PR workflows.
@@ -342,6 +359,9 @@
             {/if}
           </button>
         </div>
+        <p class="text-text-3 text-xs mt-2">
+          First push prints a secret <code class="text-accent">#k=...</code> URL — set your remote to it, push again, and keep <code class="text-accent">#k=...</code> private.
+        </p>
       </div>
 
       <div>
@@ -366,11 +386,11 @@
       Nostr Pull Requests (NIP-34)
     </h3>
     <p class="text-text-2 text-sm mb-2">
-      Open, review, and merge git pull requests over Nostr using NIP-34 — in the web app,
+      Open, review, comment, merge, close, and reopen git pull requests and issues over Nostr using NIP-34 — in the web app,
       via <code class="text-accent">htree pr</code> / <code class="text-accent">htree issue</code>
       (included with <code class="text-accent">hashtree-cli</code>), or with
       <a href="https://ngit.dev/install" class="text-accent hover:underline" target="_blank" rel="noopener">ngit</a>
-      (<code class="text-accent">ngit --repo nostr://&lt;npub&gt;/&lt;repo&gt;</code>).
+      (<code class="text-accent">ngit --repo nostr://&lt;npub&gt;/&lt;repo&gt;</code>) for labels, kind <code class="text-accent">1617</code> patches, CI, or <code class="text-accent">nostr://</code> repos.
     </p>
     <p class="text-text-3 text-xs mb-1">
       Agent &amp; CLI guide:
@@ -410,32 +430,52 @@
       <table class="w-full text-sm">
         <tbody>
           <tr class="border-b border-surface-2">
-            <td class="py-2 pr-4 font-mono text-accent whitespace-nowrap">htree add &lt;path&gt;</td>
-            <td class="py-2 text-text-2">Add a file or directory to hashtree</td>
+            <td class="py-2 pr-4 font-mono text-accent whitespace-nowrap">htree add &lt;path&gt; [--publish &lt;name&gt;]</td>
+            <td class="py-2 text-text-2">Store a file or directory (CHK-encrypted by default) and optionally publish a mutable ref</td>
           </tr>
           <tr class="border-b border-surface-2">
-            <td class="py-2 pr-4 font-mono text-accent whitespace-nowrap">htree get &lt;cid&gt;</td>
-            <td class="py-2 text-text-2">Download content by CID</td>
+            <td class="py-2 pr-4 font-mono text-accent whitespace-nowrap">htree get &lt;cid|nhash|htree-url&gt;</td>
+            <td class="py-2 text-text-2">Download content by CID, nhash, htree:// URL, or social-graph name</td>
           </tr>
           <tr class="border-b border-surface-2">
-            <td class="py-2 pr-4 font-mono text-accent whitespace-nowrap">htree cat &lt;cid&gt;</td>
+            <td class="py-2 pr-4 font-mono text-accent whitespace-nowrap">htree cat &lt;cid|nhash|htree-url&gt;</td>
             <td class="py-2 text-text-2">Output file content to stdout</td>
           </tr>
           <tr class="border-b border-surface-2">
-            <td class="py-2 pr-4 font-mono text-accent whitespace-nowrap">htree start --daemon</td>
-            <td class="py-2 text-text-2">Join the P2P network</td>
+            <td class="py-2 pr-4 font-mono text-accent whitespace-nowrap">htree push &lt;cid|nhash&gt;</td>
+            <td class="py-2 text-text-2">Push blobs to configured Blossom file servers</td>
+          </tr>
+          <tr class="border-b border-surface-2">
+            <td class="py-2 pr-4 font-mono text-accent whitespace-nowrap">htree publish &lt;name&gt; &lt;hash&gt;</td>
+            <td class="py-2 text-text-2">Publish a hash to Nostr under npub/&lt;name&gt;</td>
+          </tr>
+          <tr class="border-b border-surface-2">
+            <td class="py-2 pr-4 font-mono text-accent whitespace-nowrap">htree clone &lt;url|name&gt;</td>
+            <td class="py-2 text-text-2">Find and clone a Git repository via htree:// or your social graph</td>
+          </tr>
+          <tr class="border-b border-surface-2">
+            <td class="py-2 pr-4 font-mono text-accent whitespace-nowrap">htree pr &lt;cmd&gt;</td>
+            <td class="py-2 text-text-2">NIP-34 pull requests: create, list, view, comment, merge, close, reopen, draft</td>
+          </tr>
+          <tr class="border-b border-surface-2">
+            <td class="py-2 pr-4 font-mono text-accent whitespace-nowrap">htree issue &lt;cmd&gt;</td>
+            <td class="py-2 text-text-2">NIP-34 issues: list, view, create, comment, resolve, close, reopen</td>
+          </tr>
+          <tr class="border-b border-surface-2">
+            <td class="py-2 pr-4 font-mono text-accent whitespace-nowrap">htree start [--daemon]</td>
+            <td class="py-2 text-text-2">Start the local daemon (Blossom cache &amp; FIPS P2P)</td>
           </tr>
           <tr class="border-b border-surface-2">
             <td class="py-2 pr-4 font-mono text-accent whitespace-nowrap">htree status</td>
             <td class="py-2 text-text-2">Show daemon status, peers, and storage</td>
           </tr>
           <tr class="border-b border-surface-2">
-            <td class="py-2 pr-4 font-mono text-accent whitespace-nowrap">htree push</td>
-            <td class="py-2 text-text-2">Push content to Blossom file servers</td>
+            <td class="py-2 pr-4 font-mono text-accent whitespace-nowrap">htree user</td>
+            <td class="py-2 text-text-2">Show or set your Nostr identity (auto-generates a key if absent)</td>
           </tr>
           <tr>
-            <td class="py-2 pr-4 font-mono text-accent whitespace-nowrap">htree user</td>
-            <td class="py-2 text-text-2">Show or set your Nostr identity</td>
+            <td class="py-2 pr-4 font-mono text-accent whitespace-nowrap">htree update</td>
+            <td class="py-2 text-text-2">Self-update the htree binary</td>
           </tr>
         </tbody>
       </table>
