@@ -71,7 +71,6 @@ export function configFor(options) {
     assets: {
       directory: path.relative(appDir, path.resolve(appDir, options.assets)),
       binding: 'ASSETS',
-      run_worker_first: true,
     },
   };
 }

@@ -129,7 +129,6 @@ test('generates a Worker Static Assets config that runs the redirect Worker firs
     assets: {
       directory: 'dist',
       binding: 'ASSETS',
-      run_worker_first: true,
     },
   });
 });
